@@ -1,0 +1,29 @@
+
+services:
+  cybersentinel-waf:
+    image: owasp/modsecurity-crs:apache
+    container_name: cybersentinel-waf
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SERVERNAME: cybersentinel-waf
+      BACKEND: http://host.docker.internal:8000
+      PORT: "8080"
+
+      # Start in monitoring mode: detect, but do not block.
+      MODSEC_RULE_ENGINE: DetectionOnly
+
+      # OWASP CRS settings
+      BLOCKING_PARANOIA: "1"
+      DETECTION_PARANOIA: "1"
+
+      # Audit logging
+      MODSEC_AUDIT_ENGINE: On
+      MODSEC_AUDIT_LOG_TYPE: Serial
+      MODSEC_AUDIT_LOG_FORMAT: JSON
+      MODSEC_AUDIT_LOG: /dev/stdout
+
+      TZ: Asia/Kolkata

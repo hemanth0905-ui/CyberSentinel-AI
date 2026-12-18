@@ -1,0 +1,18 @@
+
+# Local system and test logs
+.DS_Store
+mac_login_logs.json
+mac_logs.json
+test_logs.csv
+
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+dist/
+*.log
